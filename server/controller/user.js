@@ -1,6 +1,7 @@
 const mongoose=require('mongoose');
 const User=require('../model/user');
 
+
 async function createUser(req,res){
     const body=req.body;
     const newUser=await User.create({
@@ -12,7 +13,17 @@ async function createUser(req,res){
     res.render('login');
 
 }
+async function loginUser(req,res){
+    const {email,password}=req.body;
+    const user= await User.findOne({email,password});
+     if (!user) {
+        return res.render('login')
+    }
 
+    res.render('homePage');
+
+}
 module.exports={
     createUser,
+    loginUser,
 }
