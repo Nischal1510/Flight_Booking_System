@@ -1,13 +1,726 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLIGHT BOOKING SYSTEM</title>
-</head>
-<body>
-    <h1>Welcome</h1>
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FlyWay | Book Your Flight</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/home.css"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+
+        <span>FlyWay</span>
+
+    </div>
+
+
+    <nav>
+
+        <a href="/" class="active">
+            Home
+        </a>
+
+        <a href="/flights">
+            Flights
+        </a>
+
+        <a href="/bookings">
+            My Bookings
+        </a>
+
+        <a href="/offers">
+            Offers
+        </a>
+
+        <a href="/about">
+            About Us
+        </a>
+
+        <a href="/contact">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <div class="nav-right">
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+
+        <button class="language">
+
+            <i class="fa-solid fa-globe"></i>
+
+            EN
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <a
+            href="/login"
+            class="login-btn"
+        >
+
+            <i class="fa-regular fa-user"></i>
+
+            Login / Signup
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="hero-content">
+
+        <h1>
+            Fly to your
+            <span>dream destination</span>
+        </h1>
+
+        <p>
+            Search, compare and book flights
+            <br>
+            at the best prices ✈️
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= SEARCH BOX ================= -->
+
+    <div class="search-wrapper">
+
+        <!-- Tabs -->
+
+        <div class="trip-tabs">
+
+            <button class="trip-tab active">
+
+                <i class="fa-solid fa-plane"></i>
+
+                One Way
+
+            </button>
+
+
+            <button class="trip-tab">
+
+                <i class="fa-solid fa-repeat"></i>
+
+                Round Trip
+
+            </button>
+
+
+            <button class="trip-tab">
+
+                <i class="fa-solid fa-city"></i>
+
+                Multi-City
+
+            </button>
+
+        </div>
+
+
+        <!-- Search Form -->
+
+        <form
+            action="/flights/search"
+            method="GET"
+            class="search-form"
+        >
+
+
+            <!-- FROM -->
+
+            <div class="search-field">
+
+                <div class="field-top">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>From</span>
+
+                </div>
+
+
+                <div class="field-value">
+
+                    <input
+                        type="text"
+                        name="from"
+                        placeholder="New Delhi (DEL)"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Swap -->
+
+            <button
+                type="button"
+                class="swap-btn"
+                title="Swap destinations"
+            >
+
+                <i class="fa-solid fa-right-left"></i>
+
+            </button>
+
+
+            <!-- TO -->
+
+            <div class="search-field">
+
+                <div class="field-top">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>To</span>
+
+                </div>
+
+
+                <div class="field-value">
+
+                    <input
+                        type="text"
+                        name="to"
+                        placeholder="Mumbai (BOM)"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- DEPARTURE -->
+
+            <div class="search-field">
+
+                <div class="field-top">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span>Departure</span>
+
+                </div>
+
+
+                <div class="field-value">
+
+                    <input
+                        type="date"
+                        name="departure"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSENGERS -->
+
+            <div class="search-field">
+
+                <div class="field-top">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <span>Passengers</span>
+
+                </div>
+
+
+                <div class="field-value">
+
+                    <select name="passengers">
+
+                        <option value="1">
+                            1 Passenger
+                        </option>
+
+                        <option value="2">
+                            2 Passengers
+                        </option>
+
+                        <option value="3">
+                            3 Passengers
+                        </option>
+
+                        <option value="4">
+                            4 Passengers
+                        </option>
+
+                        <option value="5">
+                            5 Passengers
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <button
+                type="submit"
+                class="search-btn"
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Search Flights
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Best Price Guarantee
+            </h3>
+
+            <p>
+                We ensure the lowest fares
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-headset"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                24/7 Customer Support
+            </h3>
+
+            <p>
+                We're here to help you
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-ticket"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Easy Booking
+            </h3>
+
+            <p>
+                Book in just a few clicks
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-lock"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Secure Payments
+            </h3>
+
+            <p>
+                100% safe and secure
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= DESTINATIONS ================= -->
+
+<section class="destinations-section">
+
+
+    <div class="section-heading">
+
+        <div class="heading-left">
+
+            <div class="heading-icon">
+
+                <i class="fa-solid fa-plane"></i>
+
+            </div>
+
+            <h2>
+                Popular Destinations
+            </h2>
+
+        </div>
+
+
+        <a href="/destinations">
+            View All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+
+    <div class="destination-grid">
+
+
+        <!-- Delhi -->
+
+        <div class="destination-card">
+
+            <div class="destination-image">
+
+                <img
+                    src="/images/delhi.jpg"
+                    alt="Delhi"
+                >
+
+                <button class="heart-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <div class="destination-info">
+
+                <h3>
+                    Delhi
+                </h3>
+
+                <span>
+                    from ₹2,499
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Mumbai -->
+
+        <div class="destination-card">
+
+            <div class="destination-image">
+
+                <img
+                    src="/images/mumbai.jpg"
+                    alt="Mumbai"
+                >
+
+                <button class="heart-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <div class="destination-info">
+
+                <h3>
+                    Mumbai
+                </h3>
+
+                <span>
+                    from ₹2,899
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Bangalore -->
+
+        <div class="destination-card">
+
+            <div class="destination-image">
+
+                <img
+                    src="/images/bangalore.jpg"
+                    alt="Bangalore"
+                >
+
+                <button class="heart-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <div class="destination-info">
+
+                <h3>
+                    Bengaluru
+                </h3>
+
+                <span>
+                    from ₹2,199
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Goa -->
+
+        <div class="destination-card">
+
+            <div class="destination-image">
+
+                <img
+                    src="/images/goa.jpg"
+                    alt="Goa"
+                >
+
+                <button class="heart-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <div class="destination-info">
+
+                <h3>
+                    Goa
+                </h3>
+
+                <span>
+                    from ₹3,299
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Leh -->
+
+        <div class="destination-card">
+
+            <div class="destination-image">
+
+                <img
+                    src="/images/leh.jpg"
+                    alt="Leh"
+                >
+
+                <button class="heart-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <div class="destination-info">
+
+                <h3>
+                    Leh
+                </h3>
+
+                <span>
+                    from ₹6,499
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <i class="fa-solid fa-plane"></i>
+
+        <div>
+
+            <strong>10,000+</strong>
+
+            <span>
+                Flights Daily
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <i class="fa-solid fa-users"></i>
+
+        <div>
+
+            <strong>5M+</strong>
+
+            <span>
+                Happy Customers
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <i class="fa-solid fa-globe"></i>
+
+        <div>
+
+            <strong>500+</strong>
+
+            <span>
+                Destinations
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <i class="fa-solid fa-award"></i>
+
+        <div>
+
+            <strong>Safe & Reliable</strong>
+
+            <span>
+                Your Journey, Our Priority
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script src="/js/home.js"></script>
 
 </body>
+
 </html>
