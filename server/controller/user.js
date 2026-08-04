@@ -1,5 +1,7 @@
 const mongoose=require('mongoose');
 const User=require('../model/user');
+const { v4: uuidv4 } = require('uuid');
+const { setUser } = require('../services/auth');
 
 
 async function createUser(req,res){
@@ -19,8 +21,12 @@ async function loginUser(req,res){
      if (!user) {
         return res.render('login')
     }
-
+    const sessionId=uuidv4();
+    setUser(sessionId,user);
+    res.cookie('uid',sessionId);
     res.render('homePage');
+
+
 
 }
 module.exports={

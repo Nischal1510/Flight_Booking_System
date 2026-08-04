@@ -1,121 +1,321 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#5b21b6,#2563eb,#06b6d4);
-    overflow:hidden;
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* removes scrolling */
 }
 
-body::before{
-    content:"";
-    position:absolute;
-    width:320px;
-    height:320px;
-    border-radius:50%;
-    background:rgba(255,255,255,.15);
-    top:-100px;
-    left:-100px;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(40, 31, 25, 0.20),
+            rgba(40, 31, 25, 0.20)
+        ),
+        url("flight.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #3c2415;
 }
 
-body::after{
-    content:"";
-    position:absolute;
-    width:250px;
-    height:250px;
-    border-radius:50%;
-    background:rgba(255,255,255,.12);
-    bottom:-80px;
-    right:-80px;
+
+/* Main container */
+
+.signup-container {
+    width: 100%;
+    height: 100vh;
+
+    position: relative;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 20px 7%;
 }
 
-.container{
-    z-index:10;
+
+/* Brand */
+
+.brand {
+    position: absolute;
+
+    top: 25px;
+    left: 45px;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+
+    z-index: 2;
 }
 
-form{
-    width:420px;
-    background:rgba(255,255,255,.15);
-    backdrop-filter:blur(18px);
-    border:1px solid rgba(255,255,255,.2);
-    border-radius:20px;
-    padding:40px;
-    box-shadow:0 20px 40px rgba(0,0,0,.25);
-    display:flex;
-    flex-direction:column;
+.brand > i {
+    font-size: 38px;
+    margin-right: 10px;
 }
 
-h1{
-    text-align:center;
-    color:#fff;
-    margin-bottom:30px;
-    font-size:34px;
+.brand h2 {
+    font-size: 27px;
+    margin-bottom: 2px;
 }
 
-label{
-    color:#fff;
-    font-size:15px;
-    font-weight:500;
-    margin-bottom:18px;
+.brand p {
+    font-size: 13px;
 }
 
-input{
-    width:100%;
-    margin-top:8px;
-    padding:14px 16px;
-    border:none;
-    border-radius:12px;
-    outline:none;
-    background:rgba(255,255,255,.18);
-    color:#fff;
-    font-size:15px;
-    transition:.3s;
+
+/* Signup Card */
+
+.signup-card {
+    width: 500px;
+
+    /* Reduced padding */
+    padding: 25px 45px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 229, 196, 0.72);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        0 20px 60px rgba(63, 38, 20, 0.35);
 }
 
-input::placeholder{
-    color:#e8e8e8;
+
+/* Heading */
+
+.signup-card h1 {
+    text-align: center;
+
+    font-size: 34px;
+
+    margin-bottom: 8px;
+
+    color: #351d10;
 }
 
-input:focus{
-    background:#fff;
-    color:#0a0a0a;
-    transform:scale(1.02);
+
+/* Plane divider */
+
+.plane-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
 }
 
-button{
-    margin-top:10px;
-    padding:15px;
-    border:none;
-    border-radius:12px;
-    background:#fff;
-    color:#4f46e5;
-    font-size:17px;
-    font-weight:700;
-    cursor:pointer;
-    transition:.3s;
+.plane-line span {
+    height: 1px;
+    width: 100px;
+
+    background: rgba(90, 52, 28, 0.35);
 }
 
-button:hover{
-    transform:translateY(-3px);
-    box-shadow:0 10px 20px rgba(0,0,0,.25);
+.plane-line i {
+    color: #e8952e;
+    font-size: 19px;
 }
 
-a{
-    margin-top:22px;
-    text-align:center;
-    text-decoration:none;
-    color:#fff;
-    font-size:15px;
-    transition:.3s;
+
+/* Input group */
+
+.input-group {
+    margin-bottom: 12px;
 }
 
-a:hover{
-    color:#ffe082;
+.input-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+
+    color: #422515;
+}
+
+
+/* Input */
+
+.input-box {
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 14px;
+
+    background: rgba(255, 248, 237, 0.82);
+
+    border: 1px solid rgba(117, 76, 45, 0.12);
+
+    border-radius: 11px;
+}
+
+.input-box:focus-within {
+    border-color: #e99a35;
+
+    box-shadow:
+        0 0 0 3px rgba(233, 154, 53, 0.15);
+}
+
+.input-box > i {
+    color: #65432c;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+
+    color: #3d2719;
+}
+
+.input-box input::placeholder {
+    color: #8c7766;
+}
+
+
+/* Password eye */
+
+.password-eye {
+    cursor: pointer;
+}
+
+
+/* Signup button */
+
+.signup-btn {
+    width: 100%;
+
+    height: 48px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+        90deg,
+        #f6c75e,
+        #ff851b
+    );
+
+    color: #2d1a0c;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* OR */
+
+.or {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 13px 0;
+}
+
+.or span {
+    flex: 1;
+
+    height: 1px;
+
+    background: rgba(100, 70, 50, 0.3);
+}
+
+.or p {
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #674b37;
+}
+
+
+/* Google */
+
+.google-btn {
+    width: 100%;
+
+    height: 43px;
+
+    border: 1px solid rgba(80, 55, 35, 0.25);
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    color: #382517;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.google-btn i {
+    margin-right: 8px;
+}
+
+
+/* Login */
+
+.login-text {
+    text-align: center;
+
+    margin-top: 14px;
+
+    font-size: 13px;
+
+    color: #563b29;
+}
+
+.login-text a {
+    color: #e57916;
+
+    font-weight: 700;
+
+    text-decoration: none;
 }

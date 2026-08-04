@@ -8,7 +8,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 app.set('view engine', 'ejs');
-app.set('views', path.resolve('./server/views'));
+app.set('views', path.resolve('./views'));
 const router=require('./routes/staticRouter');
 const USerRouter=require('./routes/user');
 connectMongoDb("mongodb://127.0.0.1:27017/flight_booking_system")
