@@ -19,7 +19,7 @@ body {
             rgba(40, 31, 25, 0.20),
             rgba(40, 31, 25, 0.20)
         ),
-        url("./images/flight.jpg");
+        url("/images/flight.jpg");
 
     background-size: cover;
     background-position: center;

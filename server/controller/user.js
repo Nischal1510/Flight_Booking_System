@@ -24,8 +24,8 @@ async function loginUser(req,res){
     const sessionId=uuidv4();
     setUser(sessionId,user);
     res.cookie('uid',sessionId);
-    res.render('homePage');
-
+    res.render('homePage',{user});
+    
 
 
 }
